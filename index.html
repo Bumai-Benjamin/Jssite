@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Juvies Supply, heavy everyday blanks built around oversized hoodies, zip hooded jackets, and structured tees."
+    />
+    <title>Juvies Supply</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="loader" aria-hidden="true">
+      <div class="loader-count" id="loaderCount">000</div>
+      <div class="loader-plus">++</div>
+      <div class="loader-mini-nav">
+        <span>Shop</span>
+        <span>Bag (0)</span>
+      </div>
+      <div class="loader-word">JUVIES</div>
+      <div class="loader-rule"></div>
+      <div class="loader-meta">
+        <span>Juvies Supply</span>
+        <span>Drop 001</span>
+        <span>Loading</span>
+      </div>
+    </div>
+
+    <div class="page-transition" id="pageTransition" aria-hidden="true">
+      <div class="transition-plus">++</div>
+      <div class="transition-word">JUVIES</div>
+      <div class="transition-rule"></div>
+      <div class="transition-meta">
+        <span>Juvies Supply</span>
+        <span>Loading</span>
+      </div>
+    </div>
+
+    <div class="cursor-preview" id="cursorPreview" aria-hidden="true"></div>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="Juvies Supply home">
+        <span>JUVIES</span>
+        <span>S U P P L Y</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#shop">Shop</a>
+        <a href="#drop">Drop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="text-button" type="button" data-menu-open>Menu</button>
+        <button class="bag-button" type="button" data-bag>Bag <span id="bagCount">0</span></button>
+      </div>
+    </header>
+
+    <aside class="menu-panel" data-menu aria-hidden="true">
+      <div class="menu-panel__bar">
+        <span>Juvies Supply</span>
+        <button class="text-button" type="button" data-menu-close>Close</button>
+      </div>
+      <nav class="menu-panel__links" aria-label="Menu navigation">
+        <a href="#shop" data-menu-link>Shop Drop 001</a>
+        <a href="#hoodie" data-menu-link>Heavy Hoodie</a>
+        <a href="#jacket" data-menu-link>Zip Hooded Jacket</a>
+        <a href="#tee" data-menu-link>Structured Tee</a>
+        <a href="#about" data-menu-link>Studio Notes</a>
+        <a href="#contact" data-menu-link>Contact</a>
+      </nav>
+      <div class="menu-panel__footer">
+        <p>Heavy blanks, cropped proportions, and quiet hardware.</p>
+        <a href="mailto:hello@juviessupply.com">hello@juviessupply.com</a>
+      </div>
+    </aside>
+
+    <main id="top">
+      <section class="hero" id="shop" aria-labelledby="heroTitle">
+        <div class="hero__kicker reveal">Drop 001 / Heavy Everyday Supply</div>
+        <div class="hero__title-wrap reveal">
+          <h1 id="heroTitle">Juvies<br />Supply</h1>
+          <p>
+            Oversized staples with dense fabric, cropped balance, and a clean
+            monochrome system for daily rotation.
+          </p>
+        </div>
+        <div class="hero__stage reveal">
+          <button
+            class="hero-look hero-look--primary"
+            type="button"
+            data-open-product="hoodie"
+          >
+            <img src="assets/hoodie-model-new.png" alt="Model wearing the Juvies heavy oversized hoodie" />
+            <span>Heavy Oversized Hoodie</span>
+          </button>
+          <button
+            class="hero-look"
+            type="button"
+            data-open-product="jacket"
+          >
+            <img src="assets/zip-hoodie-model.png" alt="Model wearing the Juvies zip hooded jacket" />
+            <span>Zip Hooded Jacket</span>
+          </button>
+          <button
+            class="hero-look"
+            type="button"
+            data-open-product="tee"
+          >
+            <img src="assets/tee-model-new.png" alt="Model wearing the Juvies core structured tee" />
+            <span>Core Structured Tee</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Collection line">
+        <div class="ticker__track">
+          <span>Juvies Supply</span>
+          <span>Heavy Oversized Hoodie</span>
+          <span>Zip Hooded Jacket</span>
+          <span>Core Structured Tee</span>
+          <span>Drop 001</span>
+          <span>Juvies Supply</span>
+          <span>Heavy Oversized Hoodie</span>
+          <span>Zip Hooded Jacket</span>
+          <span>Core Structured Tee</span>
+          <span>Drop 001</span>
+        </div>
+      </section>
+
+      <section class="catalog" id="drop" aria-labelledby="dropTitle">
+        <div class="section-heading reveal">
+          <span>01</span>
+          <h2 id="dropTitle">Drop 001</h2>
+          <p>Three core silhouettes, built as a uniform.</p>
+        </div>
+        <div class="catalog-grid">
+          <button
+            class="product-card product-card--large reveal"
+            type="button"
+            data-open-product="hoodie"
+          >
+            <span class="product-card__media">
+              <img class="product-card__image product-card__image--contain" src="assets/hoodie-product.png" alt="Juvies heavy oversized hoodie product view" />
+              <img class="product-card__image product-card__image--hover" src="assets/hoodie-model-new.png" alt="" />
+            </span>
+            <span class="product-card__info">
+              <span>Heavy Oversized Hoodie</span>
+              <span>$88</span>
+            </span>
+          </button>
+
+          <button
+            class="product-card reveal"
+            type="button"
+            data-open-product="jacket"
+          >
+            <span class="product-card__media">
+              <img class="product-card__image product-card__image--contain" src="assets/zip-hoodie-product.png" alt="Juvies zip hooded jacket product view" />
+              <img class="product-card__image product-card__image--hover" src="assets/zip-hoodie-model.png" alt="" />
+            </span>
+            <span class="product-card__info">
+              <span>Zip Hooded Jacket</span>
+              <span>$112</span>
+            </span>
+          </button>
+
+          <button
+            class="product-card product-card--tall reveal"
+            type="button"
+            data-open-product="tee"
+          >
+            <span class="product-card__media">
+              <img class="product-card__image product-card__image--contain" src="assets/tee-product.png" alt="Juvies core structured tee product view" />
+              <img class="product-card__image product-card__image--hover" src="assets/tee-model-new.png" alt="" />
+            </span>
+            <span class="product-card__info">
+              <span>Core Structured Tee</span>
+              <span>$48</span>
+            </span>
+          </button>
+
+          <button
+            class="product-card product-card--wide reveal"
+            type="button"
+            data-open-product="hoodie"
+          >
+            <span class="product-card__media">
+              <img class="product-card__image" src="assets/hoodie-model-new.png" alt="Juvies heavy oversized hoodie worn by a model" />
+            </span>
+            <span class="product-card__info">
+              <span>300-350 GSM fleece</span>
+              <span>View</span>
+            </span>
+          </button>
+
+          <button
+            class="product-card product-card--wide reveal"
+            type="button"
+            data-open-product="jacket"
+          >
+            <span class="product-card__media">
+              <img class="product-card__image" src="assets/zip-hoodie-model.png" alt="Juvies zip hooded jacket worn by a model" />
+            </span>
+            <span class="product-card__info">
+              <span>Structured hood, metal zipper</span>
+              <span>View</span>
+            </span>
+          </button>
+
+          <button
+            class="product-card reveal"
+            type="button"
+            data-open-product="tee"
+          >
+            <span class="product-card__media">
+              <img class="product-card__image" src="assets/tee-model-new.png" alt="Juvies core structured tee worn by a model" />
+            </span>
+            <span class="product-card__info">
+              <span>240-260 GSM cotton</span>
+              <span>View</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="product-story" id="hoodie" aria-labelledby="hoodieTitle">
+        <div class="story-copy reveal">
+          <span class="story-index">02</span>
+          <h2 id="hoodieTitle">Heavy Oversized Hoodie</h2>
+          <p>
+            A boxy everyday hoodie with dense fleece, a double layer hood, and
+            a slightly cropped profile that sits clean over cargos or sweats.
+          </p>
+          <ul>
+            <li>80% cotton / 20% polyester</li>
+            <li>300-350 GSM heavyweight fleece</li>
+            <li>Oversized fit, slightly cropped</li>
+            <li>Kangaroo pocket</li>
+          </ul>
+          <div class="swatches" aria-label="Available colors">
+            <span style="--swatch: #050505"></span>
+            <span style="--swatch: #b8b8b3"></span>
+            <span style="--swatch: #705744"></span>
+            <span style="--swatch: #1f2022"></span>
+          </div>
+        </div>
+        <div class="story-media reveal">
+          <img src="assets/hoodie-product.png" alt="Black Juvies heavy oversized hoodie product view" />
+        </div>
+      </section>
+
+      <section class="product-story product-story--flip" id="jacket" aria-labelledby="jacketTitle">
+        <div class="story-copy reveal">
+          <span class="story-index">03</span>
+          <h2 id="jacketTitle">Zip Hooded Jacket</h2>
+          <p>
+            A boxy zip hooded jacket with a structured hood, clean front
+            zipper, and heavyweight feel made for daily layering.
+          </p>
+          <ul>
+            <li>60% cotton / 40% polyester or cotton twill</li>
+            <li>280-320 GSM</li>
+            <li>Boxy relaxed fit</li>
+            <li>Front metal zipper</li>
+          </ul>
+          <div class="swatches" aria-label="Available colors">
+            <span style="--swatch: #050505"></span>
+            <span style="--swatch: #242625"></span>
+            <span style="--swatch: #545946"></span>
+          </div>
+        </div>
+        <div class="story-media reveal">
+          <img src="assets/zip-hoodie-product.png" alt="Black Juvies zip hooded jacket product view" />
+        </div>
+      </section>
+
+      <section class="product-story" id="tee" aria-labelledby="teeTitle">
+        <div class="story-copy reveal">
+          <span class="story-index">04</span>
+          <h2 id="teeTitle">Core Structured Tee</h2>
+          <p>
+            A heavyweight cropped tee with dropped shoulders, a clean self
+            fabric collar, and a structured body that holds its shape.
+          </p>
+          <ul>
+            <li>100% cotton</li>
+            <li>240-260 GSM</li>
+            <li>Oversized fit with structured body</li>
+            <li>Double stitched hems</li>
+          </ul>
+          <div class="swatches" aria-label="Available colors">
+            <span style="--swatch: #050505"></span>
+            <span style="--swatch: #f4f2ec"></span>
+            <span style="--swatch: #b8b8b3"></span>
+            <span style="--swatch: #545946"></span>
+          </div>
+        </div>
+        <div class="story-media reveal">
+          <img src="assets/tee-product.png" alt="Black Juvies core structured tee product view" />
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="aboutTitle">
+        <div class="about__brand reveal">
+          <img src="assets/juvies-logo.png" alt="Juvies Supply logo" />
+        </div>
+        <div class="about__copy reveal">
+          <span>Studio Notes</span>
+          <h2 id="aboutTitle">Made for the first uniform you reach for.</h2>
+          <p>
+            Juvies Supply starts with black blanks and sharp proportions: pieces
+            that can launch as a small drop, scale into colorways, and stay
+            visually consistent across product pages, socials, and packaging.
+          </p>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contactTitle">
+        <div class="contact__intro reveal">
+          <span>Contact</span>
+          <h2 id="contactTitle">Questions, sizing, wholesale, or drop updates.</h2>
+          <p>
+            Send a message and it will be saved to the Juvies Supply database
+            once Supabase is connected.
+          </p>
+        </div>
+        <form class="contact-form reveal" data-contact-form>
+          <label class="contact-form__field">
+            <span>Name</span>
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="contact-form__field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label class="contact-form__field">
+            <span>Phone</span>
+            <input type="tel" name="phone" autocomplete="tel" />
+          </label>
+          <label class="contact-form__field">
+            <span>Subject</span>
+            <select name="subject">
+              <option value="Sizing question">Sizing question</option>
+              <option value="Order question">Order question</option>
+              <option value="Wholesale">Wholesale</option>
+              <option value="General">General</option>
+            </select>
+          </label>
+          <label class="contact-form__field contact-form__field--full">
+            <span>Message</span>
+            <textarea name="message" rows="6" required></textarea>
+          </label>
+          <label class="contact-form__check contact-form__field--full">
+            <input type="checkbox" name="consent" required />
+            <span>I agree to be contacted about this message.</span>
+          </label>
+          <label class="contact-form__trap" aria-hidden="true">
+            <span>Company</span>
+            <input type="text" name="company" tabindex="-1" autocomplete="off" />
+          </label>
+          <button class="contact-form__submit" type="submit">Send message</button>
+          <p class="contact-form__status" data-contact-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Juvies Supply</span>
+      <a href="#top">Back to top</a>
+      <span>Drop 001 / Coming soon</span>
+    </footer>
+
+    <div class="quickview" data-quickview aria-hidden="true">
+      <button class="quickview__backdrop" type="button" data-close-product aria-label="Close product view"></button>
+      <section class="quickview__sheet" aria-labelledby="quickviewTitle" role="dialog" aria-modal="true">
+        <div class="quickview__top">
+          <span id="quickviewType">Product</span>
+          <button class="text-button" type="button" data-close-product>Close</button>
+        </div>
+        <div class="quickview__media">
+          <img id="quickviewImage" src="assets/hoodie-model-new.png" alt="" />
+        </div>
+        <div class="quickview__copy">
+          <h2 id="quickviewTitle">Heavy Oversized Hoodie</h2>
+          <p id="quickviewPrice">$88</p>
+          <ul id="quickviewSpecs"></ul>
+          <div class="size-grid" aria-label="Select size">
+            <button type="button">S</button>
+            <button type="button">M</button>
+            <button type="button">L</button>
+            <button type="button">XL</button>
+          </div>
+          <button class="add-button" type="button" data-add-bag>Add to bag</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
