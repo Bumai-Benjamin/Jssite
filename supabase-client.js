@@ -14,26 +14,44 @@
     return;
   }
 
-  const request = async (table, method, payload) => {
-    const response = await fetch(`${config.url.replace(/\/$/, "")}/rest/v1/${table}`, {
+  const request = async (table, method, payload, query) => {
+    const url = new URL(`${config.url.replace(/\/$/, "")}/rest/v1/${table}`);
+    
+    if (query) {
+      Object.entries(query).forEach(([key, value]) => {
+        url.searchParams.append(key, value);
+      });
+    }
+
+    const response = await fetch(url.toString(), {
       method,
       headers: {
         apikey: config.anonKey,
         Authorization: `Bearer ${config.anonKey}`,
         "Content-Type": "application/json",
-        Prefer: "return=representation",
+        Prefer: method === "POST" ? "return=minimal" : "return=representation",
       },
       body: payload === undefined ? undefined : JSON.stringify(payload),
     });
 
     const text = await response.text();
-    const data = text ? JSON.parse(text) : null;
+    let data = null;
+    
+    try {
+      data = text ? JSON.parse(text) : null;
+    } catch (e) {
+      console.error("JSON parse error:", e, "Response text:", text);
+    }
 
     if (!response.ok) {
+      const errorMessage = data?.message || data?.hint || data?.error || `Supabase request failed with ${response.status}`;
+      console.error(`[Supabase RLS Error] ${method} ${table}:`, errorMessage, data);
+      
       return {
         data: null,
         error: {
-          message: data?.message || data?.hint || `Supabase request failed with ${response.status}`,
+          message: errorMessage,
+          status: response.status,
           details: data,
         },
       };
@@ -45,6 +63,25 @@
   window.juviesSupabase = {
     from(table) {
       return {
+        select(columns = "*") {
+          return {
+            async then(onFulfilled, onRejected) {
+              try {
+                const result = await request(table, "GET", undefined, { select: columns });
+                return onFulfilled(result);
+              } catch (e) {
+                return onRejected(e);
+              }
+            },
+            async catch(onRejected) {
+              try {
+                return await request(table, "GET", undefined, { select: columns });
+              } catch (e) {
+                return onRejected(e);
+              }
+            },
+          };
+        },
         insert(payload) {
           return request(table, "POST", payload);
         },

@@ -277,8 +277,30 @@ const bindContactForm = () => {
       user_agent: window.navigator.userAgent,
     };
 
+    // Validate RLS policy requirements before sending
     if (!payload.name || !payload.email || !payload.message || !payload.consent) {
       setContactStatus("Please complete the required fields.", "error");
+      return;
+    }
+
+    // Check RLS policy constraints
+    if (payload.name.length < 2 || payload.name.length > 120) {
+      setContactStatus("Name must be between 2 and 120 characters.", "error");
+      return;
+    }
+
+    if (payload.email.length < 5 || payload.email.length > 254 || !payload.email.includes("@")) {
+      setContactStatus("Please enter a valid email address.", "error");
+      return;
+    }
+
+    if (payload.message.length < 5 || payload.message.length > 4000) {
+      setContactStatus("Message must be between 5 and 4000 characters.", "error");
+      return;
+    }
+
+    if (!payload.consent) {
+      setContactStatus("You must agree to the consent statement.", "error");
       return;
     }
 
@@ -292,7 +314,18 @@ const bindContactForm = () => {
     submitButton.textContent = "Send message";
 
     if (error) {
-      setContactStatus(error.message || "Could not send message. Check your Supabase setup.", "error");
+      let userMessage = "Could not send message. Check your Supabase setup.";
+      
+      if (error.message.includes("new row violates row level security policy")) {
+        userMessage = "Form data doesn't meet security requirements. Check all fields are valid.";
+      } else if (error.message.includes("permission denied")) {
+        userMessage = "You don't have permission to submit this form. Check your Supabase RLS policies.";
+      } else if (error.status === 401 || error.message.includes("Unauthorized")) {
+        userMessage = "Supabase authentication failed. Check your API key in supabase-config.js.";
+      }
+      
+      console.error("[RLS Error Details]", error);
+      setContactStatus(userMessage, "error");
       return;
     }
 
