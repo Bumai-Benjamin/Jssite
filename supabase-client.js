@@ -14,14 +14,16 @@
     return;
   }
 
-  const request = async (table, method, payload, query) => {
+  const request = async (table, method, payload, query, options = {}) => {
     const url = new URL(`${config.url.replace(/\/$/, "")}/rest/v1/${table}`);
-    
+
     if (query) {
       Object.entries(query).forEach(([key, value]) => {
         url.searchParams.append(key, value);
       });
     }
+
+    const returnMinimal = method === "POST" && !options.returning;
 
     const response = await fetch(url.toString(), {
       method,
@@ -29,7 +31,7 @@
         apikey: config.anonKey,
         Authorization: `Bearer ${config.anonKey}`,
         "Content-Type": "application/json",
-        Prefer: method === "POST" ? "return=minimal" : "return=representation",
+        Prefer: returnMinimal ? "return=minimal" : "return=representation",
       },
       body: payload === undefined ? undefined : JSON.stringify(payload),
     });
@@ -82,8 +84,8 @@
             },
           };
         },
-        insert(payload) {
-          return request(table, "POST", payload);
+        insert(payload, options) {
+          return request(table, "POST", payload, undefined, options);
         },
       };
     },

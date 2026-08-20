@@ -580,6 +580,7 @@ const bindCartCheckoutForm = () => {
 
     const name = String(formData.get("name") || "").trim();
     const email = String(formData.get("email") || "").trim().toLowerCase();
+    const phone = String(formData.get("phone") || "").trim() || null;
     const address = String(formData.get("address") || "").trim();
     const city = String(formData.get("city") || "").trim();
     const postalCode = String(formData.get("postal_code") || "").trim();
@@ -610,15 +611,52 @@ const bindCartCheckoutForm = () => {
     submitButton.textContent = "Placing order";
     setCartCheckoutStatus("Placing order...");
 
+    const subtotalCents = cartItems.reduce((sum, item) => sum + Math.round(item.price * 100) * item.qty, 0);
+
     try {
-      const response = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData).toString(),
+      if (!window.juviesSupabaseReady || !window.juviesSupabase) {
+        throw new Error("Supabase is not connected.");
+      }
+
+      const orderId = crypto.randomUUID();
+      const { error: orderError } = await window.juviesSupabase.from("orders").insert({
+        id: orderId,
+        customer_name: name,
+        customer_email: email,
+        currency: "usd",
+        subtotal_cents: subtotalCents,
+        total_cents: subtotalCents,
+        shipping_address: { address, city, postal_code: postalCode, country, phone },
+        metadata: { source: "cart-checkout", page_url: window.location.href },
       });
 
-      if (!response.ok) {
-        throw new Error(`Order submission failed with ${response.status}`);
+      if (orderError) {
+        throw new Error(orderError.message);
+      }
+      const itemsPayload = cartItems.map((item) => ({
+        order_id: orderId,
+        product_name: item.title,
+        size: item.size,
+        color: item.color,
+        quantity: item.qty,
+        unit_price_cents: Math.round(item.price * 100),
+        total_price_cents: Math.round(item.price * 100) * item.qty,
+      }));
+
+      const { error: itemsError } = await window.juviesSupabase.from("order_items").insert(itemsPayload);
+
+      if (itemsError) {
+        throw new Error(itemsError.message);
+      }
+
+      try {
+        await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(formData).toString(),
+        });
+      } catch (netlifyError) {
+        console.warn("[Netlify form mirror failed]", netlifyError);
       }
 
       cartItems = [];
