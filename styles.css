@@ -945,6 +945,52 @@ body.is-loaded .site-header {
   mix-blend-mode: multiply;
 }
 
+.brand-mark-3d {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1;
+  margin: auto;
+  perspective: 900px;
+  display: grid;
+  place-items: center;
+}
+
+.brand-mark-3d__spin {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  transform-style: preserve-3d;
+  animation: brandMarkSpin 6s linear infinite;
+}
+
+.brand-mark-3d__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 140px;
+  font-weight: 800;
+  letter-spacing: -4px;
+  line-height: 1;
+  color: var(--ink);
+  backface-visibility: hidden;
+}
+
+.brand-mark-3d__face--back {
+  transform: rotateY(180deg);
+  color: color-mix(in oklch, var(--ink) 55%, var(--paper) 45%);
+}
+
+@keyframes brandMarkSpin {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
 .about__copy {
   gap: 22px;
 }
