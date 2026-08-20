@@ -47,6 +47,7 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#shop">Shop</a>
         <a href="#drop">Drop</a>
+        <a href="#waitlist">Notify</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -63,6 +64,7 @@
       </div>
       <nav class="menu-panel__links" aria-label="Menu navigation">
         <a href="#shop" data-menu-link>Shop Drop 001</a>
+        <a href="#waitlist" data-menu-link>Drop Waitlist</a>
         <a href="#hoodie" data-menu-link>Heavy Hoodie</a>
         <a href="#jacket" data-menu-link>Zip Hooded Jacket</a>
         <a href="#tee" data-menu-link>Structured Tee</a>
@@ -80,10 +82,16 @@
         <div class="hero__kicker reveal">Drop 001 / Heavy Everyday Supply</div>
         <div class="hero__title-wrap reveal">
           <h1 id="heroTitle">Juvies<br />Supply</h1>
-          <p>
-            Oversized staples with dense fabric, cropped balance, and a clean
-            monochrome system for daily rotation.
-          </p>
+          <div class="hero__copy">
+            <p>
+              Oversized staples with dense fabric, cropped balance, and a clean
+              monochrome system for daily rotation.
+            </p>
+            <div class="hero__actions" aria-label="Drop actions">
+              <a class="action-link action-link--dark" href="#drop">Shop drop</a>
+              <a class="action-link" href="#waitlist">Notify me</a>
+            </div>
+          </div>
         </div>
         <div class="hero__stage reveal">
           <button
@@ -91,7 +99,7 @@
             type="button"
             data-open-product="hoodie"
           >
-            <img src="assets/hoodie-model-new.png" alt="Model wearing the Juvies heavy oversized hoodie" />
+            <img src="assets/hoodie-model-new.png" width="1122" height="1402" fetchpriority="high" alt="Model wearing the Juvies heavy oversized hoodie" />
             <span>Heavy Oversized Hoodie</span>
           </button>
           <button
@@ -99,7 +107,7 @@
             type="button"
             data-open-product="jacket"
           >
-            <img src="assets/zip-hoodie-model.png" alt="Model wearing the Juvies zip hooded jacket" />
+            <img src="assets/zip-hoodie-model.png" width="1298" height="1212" loading="lazy" alt="Model wearing the Juvies zip hooded jacket" />
             <span>Zip Hooded Jacket</span>
           </button>
           <button
@@ -107,7 +115,7 @@
             type="button"
             data-open-product="tee"
           >
-            <img src="assets/tee-model-new.png" alt="Model wearing the Juvies core structured tee" />
+            <img src="assets/tee-model-new.png" width="1536" height="1024" loading="lazy" alt="Model wearing the Juvies core structured tee" />
             <span>Core Structured Tee</span>
           </button>
         </div>
@@ -141,8 +149,8 @@
             data-open-product="hoodie"
           >
             <span class="product-card__media">
-              <img class="product-card__image product-card__image--contain" src="assets/hoodie-product.png" alt="Juvies heavy oversized hoodie product view" />
-              <img class="product-card__image product-card__image--hover" src="assets/hoodie-model-new.png" alt="" />
+              <img class="product-card__image product-card__image--contain" src="assets/hoodie-product.png" width="1402" height="1122" loading="lazy" alt="Juvies heavy oversized hoodie product view" />
+              <img class="product-card__image product-card__image--hover" src="assets/hoodie-model-new.png" width="1122" height="1402" loading="lazy" alt="" />
             </span>
             <span class="product-card__info">
               <span>Heavy Oversized Hoodie</span>
@@ -151,13 +159,13 @@
           </button>
 
           <button
-            class="product-card reveal"
+            class="product-card product-card--large reveal"
             type="button"
             data-open-product="jacket"
           >
             <span class="product-card__media">
-              <img class="product-card__image product-card__image--contain" src="assets/zip-hoodie-product.png" alt="Juvies zip hooded jacket product view" />
-              <img class="product-card__image product-card__image--hover" src="assets/zip-hoodie-model.png" alt="" />
+              <img class="product-card__image product-card__image--contain" src="assets/zip-hoodie-product.png" width="1536" height="1024" loading="lazy" alt="Juvies zip hooded jacket product view" />
+              <img class="product-card__image product-card__image--hover" src="assets/zip-hoodie-model.png" width="1298" height="1212" loading="lazy" alt="" />
             </span>
             <span class="product-card__info">
               <span>Zip Hooded Jacket</span>
@@ -171,8 +179,8 @@
             data-open-product="tee"
           >
             <span class="product-card__media">
-              <img class="product-card__image product-card__image--contain" src="assets/tee-product.png" alt="Juvies core structured tee product view" />
-              <img class="product-card__image product-card__image--hover" src="assets/tee-model-new.png" alt="" />
+              <img class="product-card__image product-card__image--contain" src="assets/tee-product.png" width="1536" height="1024" loading="lazy" alt="Juvies core structured tee product view" />
+              <img class="product-card__image product-card__image--hover" src="assets/tee-model-new.png" width="1536" height="1024" loading="lazy" alt="" />
             </span>
             <span class="product-card__info">
               <span>Core Structured Tee</span>
@@ -186,7 +194,7 @@
             data-open-product="hoodie"
           >
             <span class="product-card__media">
-              <img class="product-card__image" src="assets/hoodie-model-new.png" alt="Juvies heavy oversized hoodie worn by a model" />
+              <img class="product-card__image" src="assets/hoodie-model-new.png" width="1122" height="1402" loading="lazy" alt="Juvies heavy oversized hoodie worn by a model" />
             </span>
             <span class="product-card__info">
               <span>300-350 GSM fleece</span>
@@ -200,7 +208,7 @@
             data-open-product="jacket"
           >
             <span class="product-card__media">
-              <img class="product-card__image" src="assets/zip-hoodie-model.png" alt="Juvies zip hooded jacket worn by a model" />
+              <img class="product-card__image" src="assets/zip-hoodie-model.png" width="1298" height="1212" loading="lazy" alt="Juvies zip hooded jacket worn by a model" />
             </span>
             <span class="product-card__info">
               <span>Structured hood, metal zipper</span>
@@ -214,14 +222,72 @@
             data-open-product="tee"
           >
             <span class="product-card__media">
-              <img class="product-card__image" src="assets/tee-model-new.png" alt="Juvies core structured tee worn by a model" />
+              <img class="product-card__image" src="assets/tee-model-new.png" width="1536" height="1024" loading="lazy" alt="Juvies core structured tee worn by a model" />
             </span>
             <span class="product-card__info">
               <span>240-260 GSM cotton</span>
               <span>View</span>
             </span>
           </button>
+
+          <div class="drop-card-copy reveal" aria-label="Drop 001">
+            <span>DROP</span>
+            <span>001</span>
+          </div>
         </div>
+      </section>
+
+      <section class="drop-signal" id="waitlist" aria-labelledby="waitlistTitle">
+        <div class="drop-signal__copy reveal">
+          <span>Drop Status</span>
+          <h2 id="waitlistTitle">Get notified before Drop 001 opens.</h2>
+          <p>
+            Pick your piece and size for early release timing, restock notes,
+            and first access updates.
+          </p>
+          <div class="drop-signal__stats" aria-label="Drop details">
+            <span>3 silhouettes</span>
+            <span>Black first run</span>
+            <span>Limited stock</span>
+          </div>
+        </div>
+        <form class="waitlist-form reveal" data-waitlist-form>
+          <label class="waitlist-form__field">
+            <span>Name</span>
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="waitlist-form__field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label class="waitlist-form__field">
+            <span>Product</span>
+            <select name="product" data-waitlist-product>
+              <option value="hoodie">Heavy Oversized Hoodie</option>
+              <option value="jacket">Zip Hooded Jacket</option>
+              <option value="tee">Core Structured Tee</option>
+            </select>
+          </label>
+          <label class="waitlist-form__field">
+            <span>Size</span>
+            <select name="size">
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+          </label>
+          <label class="waitlist-form__check waitlist-form__field--full">
+            <input type="checkbox" name="consent" required />
+            <span>I agree to receive Drop 001 updates.</span>
+          </label>
+          <label class="waitlist-form__trap" aria-hidden="true">
+            <span>Company</span>
+            <input type="text" name="company" tabindex="-1" autocomplete="off" />
+          </label>
+          <button class="waitlist-form__submit" type="submit">Join waitlist</button>
+          <p class="waitlist-form__status" data-waitlist-status role="status" aria-live="polite"></p>
+        </form>
       </section>
 
       <section class="product-story" id="hoodie" aria-labelledby="hoodieTitle">
@@ -246,7 +312,7 @@
           </div>
         </div>
         <div class="story-media reveal">
-          <img src="assets/hoodie-product.png" alt="Black Juvies heavy oversized hoodie product view" />
+          <img src="assets/hoodie-product.png" width="1402" height="1122" loading="lazy" alt="Black Juvies heavy oversized hoodie product view" />
         </div>
       </section>
 
@@ -271,7 +337,7 @@
           </div>
         </div>
         <div class="story-media reveal">
-          <img src="assets/zip-hoodie-product.png" alt="Black Juvies zip hooded jacket product view" />
+          <img src="assets/zip-hoodie-product.png" width="1536" height="1024" loading="lazy" alt="Black Juvies zip hooded jacket product view" />
         </div>
       </section>
 
@@ -297,13 +363,13 @@
           </div>
         </div>
         <div class="story-media reveal">
-          <img src="assets/tee-product.png" alt="Black Juvies core structured tee product view" />
+          <img src="assets/tee-product.png" width="1536" height="1024" loading="lazy" alt="Black Juvies core structured tee product view" />
         </div>
       </section>
 
       <section class="about" id="about" aria-labelledby="aboutTitle">
         <div class="about__brand reveal">
-          <img src="assets/juvies-logo.png" alt="Juvies Supply logo" />
+          <img src="assets/juvies-logo.png" loading="lazy" alt="Juvies Supply logo" />
         </div>
         <div class="about__copy reveal">
           <span>Studio Notes</span>
@@ -320,10 +386,7 @@
         <div class="contact__intro reveal">
           <span>Contact</span>
           <h2 id="contactTitle">Questions, sizing, wholesale, or drop updates.</h2>
-          <p>
-            Send a message and it will be saved to the Juvies Supply database
-            once Supabase is connected.
-          </p>
+
         </div>
         <form class="contact-form reveal" data-contact-form>
           <label class="contact-form__field">
@@ -371,6 +434,81 @@
       <span>Drop 001 / Coming soon</span>
     </footer>
 
+    <div class="cart" data-cart aria-hidden="true">
+      <button class="cart__backdrop" type="button" data-close-cart aria-label="Close bag"></button>
+      <section class="cart__sheet" aria-labelledby="cartTitle" role="dialog" aria-modal="true">
+        <div class="cart__top">
+          <span id="cartTitle">Bag</span>
+          <button class="text-button" type="button" data-close-cart>Close</button>
+        </div>
+
+        <div class="cart__body">
+          <div class="cart__items" data-cart-items></div>
+          <p class="cart__empty" data-cart-empty>Your bag is empty.</p>
+
+          <div class="cart__subtotal">
+            <span>Subtotal</span>
+            <span data-cart-subtotal>$0</span>
+          </div>
+
+          <form
+            class="cart-checkout"
+            data-cart-checkout-form
+            name="orders"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="company"
+          >
+            <input type="hidden" name="form-name" value="orders" />
+            <input type="hidden" name="order_summary" data-order-summary />
+            <input type="hidden" name="order_total" data-order-total />
+
+            <p class="cart-checkout__heading">Shipping details</p>
+
+            <label class="cart-checkout__field">
+              <span>Name</span>
+              <input type="text" name="name" autocomplete="name" required />
+            </label>
+            <label class="cart-checkout__field">
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" required />
+            </label>
+            <label class="cart-checkout__field">
+              <span>Phone</span>
+              <input type="tel" name="phone" autocomplete="tel" />
+            </label>
+            <label class="cart-checkout__field cart-checkout__field--full">
+              <span>Address</span>
+              <input type="text" name="address" autocomplete="street-address" required />
+            </label>
+            <label class="cart-checkout__field">
+              <span>City</span>
+              <input type="text" name="city" autocomplete="address-level2" required />
+            </label>
+            <label class="cart-checkout__field">
+              <span>Postal code</span>
+              <input type="text" name="postal_code" autocomplete="postal-code" required />
+            </label>
+            <label class="cart-checkout__field cart-checkout__field--full">
+              <span>Country</span>
+              <input type="text" name="country" autocomplete="country-name" required />
+            </label>
+            <label class="cart-checkout__check cart-checkout__field--full">
+              <input type="checkbox" name="consent" required />
+              <span>I agree to be contacted about this order.</span>
+            </label>
+            <label class="cart-checkout__trap" aria-hidden="true">
+              <span>Company</span>
+              <input type="text" name="company" tabindex="-1" autocomplete="off" />
+            </label>
+
+            <button class="cart-checkout__submit" type="submit">Place order</button>
+            <p class="cart-checkout__status" data-cart-checkout-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+
     <div class="quickview" data-quickview aria-hidden="true">
       <button class="quickview__backdrop" type="button" data-close-product aria-label="Close product view"></button>
       <section class="quickview__sheet" aria-labelledby="quickviewTitle" role="dialog" aria-modal="true">
@@ -380,18 +518,51 @@
         </div>
         <div class="quickview__media">
           <img id="quickviewImage" src="assets/hoodie-model-new.png" alt="" />
+          <div class="quickview__thumbs" data-quickview-thumbs aria-label="Product images"></div>
         </div>
         <div class="quickview__copy">
-          <h2 id="quickviewTitle">Heavy Oversized Hoodie</h2>
-          <p id="quickviewPrice">$88</p>
+          <div class="quickview__headline">
+            <h2 id="quickviewTitle">Heavy Oversized Hoodie</h2>
+            <p id="quickviewPrice">$88</p>
+          </div>
+          <p class="quickview__status" id="quickviewStatus">Drop 001 / Coming soon</p>
+          <p class="quickview__description" id="quickviewDescription"></p>
+          <div class="quickview__swatches" data-quickview-swatches aria-label="Available colors"></div>
           <ul id="quickviewSpecs"></ul>
+          <div class="quickview__meta" data-quickview-meta></div>
+          <details class="quickview__size-guide">
+            <summary>Size guide</summary>
+            <div class="quickview__size-row">
+              <span>S</span>
+              <span>Chest 21.5 in</span>
+              <span>Length 24.5 in</span>
+            </div>
+            <div class="quickview__size-row">
+              <span>M</span>
+              <span>Chest 22.5 in</span>
+              <span>Length 25.5 in</span>
+            </div>
+            <div class="quickview__size-row">
+              <span>L</span>
+              <span>Chest 23.5 in</span>
+              <span>Length 26.5 in</span>
+            </div>
+            <div class="quickview__size-row">
+              <span>XL</span>
+              <span>Chest 24.5 in</span>
+              <span>Length 27.5 in</span>
+            </div>
+          </details>
           <div class="size-grid" aria-label="Select size">
             <button type="button">S</button>
             <button type="button">M</button>
             <button type="button">L</button>
             <button type="button">XL</button>
           </div>
-          <button class="add-button" type="button" data-add-bag>Add to bag</button>
+          <div class="quickview__actions">
+            <button class="add-button" type="button" data-add-bag>Add to bag</button>
+            <button class="notify-button" type="button" data-notify-product>Notify me</button>
+          </div>
         </div>
       </section>
     </div>
